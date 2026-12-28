@@ -4,6 +4,8 @@ Base `/api/v1`. `{{unidadeId}}`, `{{produtoId}}` e `{{pedidoId}}` são variávei
 
 O Swagger e o [OpenAPI exportado](openapi.json) são gerados pelas rotas reais. Fora de `/api/v1`, `GET /health/live` responde `200 {"status":"ok"}` quando o processo está ativo. `GET /health/ready` retorna 200 quando o banco e as tabelas essenciais estão disponíveis e 503 padronizado caso contrário.
 
+No [Swagger local](http://127.0.0.1:8000/docs), abra uma operação para consultar seu exemplo. A especificação inclui exemplos nos 13 corpos de requisição JSON e nas 32 respostas de sucesso. Os dados dos exemplos representam cenários sintéticos. Para testar o login, substitua a senha apresentada pela senha que foi usada no seed do seu ambiente.
+
 ## Recursos, comandos e permissões
 
 | Método e rota | Finalidade e perfil | Caminho, consulta ou corpo | Sucesso | Falhas específicas |

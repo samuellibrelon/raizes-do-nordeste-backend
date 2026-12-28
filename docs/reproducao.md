@@ -17,6 +17,12 @@ Ambiente do ensaio de 28/12/2026: clone limpo, ambiente virtual novo, Windows 11
 
 Pytest aceita `--junitxml=pytest.xml`. No Postman CLI, acrescente `--output ./output/postman` para exportar o resumo e as execuções em YAML. Preserve os relatórios HTTP completos em pasta local: podem registrar senhas ou tokens de demonstração.
 
+## Verificação do contrato e da coleção
+
+A revisão dos exemplos do OpenAPI validou 13 corpos de requisição e 32 respostas de sucesso contra os respectivos schemas JSON. O teste `test_openapi_documents_json_examples_and_matches_export` confere a presença dos exemplos e compara o OpenAPI servido pela API com o [arquivo versionado](openapi.json).
+
+A regressão dessa revisão passou com 61 testes em Python 3.13.18 e PostgreSQL 17.12 isolado. A coleção foi repetida em um banco recém-migrado com o seed e completou 74 requisições e 151 verificações no Postman CLI, sem falhas. O aviso de depreciação do adaptador de testes da Starlette permaneceu.
+
 ## Ensaio de latência local
 
 Leituras HTTP do cardápio de Recife com `disponivel=true&limit=20`. Cliente httpx 0.29.0 em loopback, conexão reutilizada, Uvicorn com um processo, PostgreSQL 17.12 no mesmo computador Windows 11 com Intel Core i5-12450H e cerca de 16 GiB de RAM. Vinte requisições sequenciais de aquecimento antecederam dois lotes de 200. Tempo medido no cliente da chamada até a resposta, com timeout de 5 s. O p95 é o valor na posição `ceil(0,95 × N)` da amostra ordenada.

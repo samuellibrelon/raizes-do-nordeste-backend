@@ -4,6 +4,8 @@ Execução registrada em 28/12/2026, 14:01 UTC, com Newman 6.2.1, API HTTP local
 
 **Newman:** 74 requisições, 151 verificações e zero falhas. **Pytest:** 60 passaram, sem falhas nem testes pulados. Em um segundo banco vazio, Postman CLI 1.104.0 e Python 3.13.18 confirmaram os mesmos totais de requisições e verificações. A regressão Pytest também passou no Python 3.13.18.
 
+A tabela preserva os IDs da rodada Newman. A [reexecução da coleção e a validação do OpenAPI](reproducao.md#verificação-do-contrato-e-da-coleção) estão documentadas separadamente.
+
 | Cenário | Tipo | Pasta e requisição da coleção | HTTP observado | Verificações aprovadas | ID da requisição |
 | --- | --- | --- | --- | --- | --- |
 | T27 | + | Privacidade e fidelização / Consultar saldo creditado na entrega | 200 | Crédito de 12 pontos nas regras de demonstração | `10a2e01f-8da7-46a3-8fdb-bde3616e6fed` |
