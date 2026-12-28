@@ -42,18 +42,6 @@ class CustomerResponse(BaseModel):
 
 
 class TokenResponse(BaseModel):
-    model_config = ConfigDict(
-        json_schema_extra={
-            "examples": [
-                {
-                    "accessToken": "token-sintetico",
-                    "tokenType": "Bearer",
-                    "expiresIn": 1800,
-                }
-            ]
-        }
-    )
-
     accessToken: str
     tokenType: Literal["Bearer"] = "Bearer"
     expiresIn: int

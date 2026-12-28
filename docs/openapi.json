@@ -34,6 +34,10 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CustomerResponse"
+                },
+                "example": {
+                  "id": "8dd4fb86-af9e-596e-9c13-1b00994b3b11",
+                  "perfil": "CLIENTE"
                 }
               }
             }
@@ -110,6 +114,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TokenResponse"
+                },
+                "example": {
+                  "accessToken": "token-sintetico",
+                  "tokenType": "Bearer",
+                  "expiresIn": 1800
                 }
               }
             }
@@ -172,6 +181,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProfileResponse"
+                },
+                "example": {
+                  "id": "8dd4fb86-af9e-596e-9c13-1b00994b3b11",
+                  "perfil": "CLIENTE",
+                  "unidadeId": null
                 }
               }
             }
@@ -283,6 +297,19 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Page_UnitResponse_"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "5bfed476-4b70-5b38-a9cb-07f77198a24d",
+                      "nome": "Recife Centro",
+                      "regiao": "PE",
+                      "ativo": true
+                    }
+                  ],
+                  "page": 1,
+                  "limit": 20,
+                  "total": 1
                 }
               }
             }
@@ -343,6 +370,12 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/UnitResponse"
+                },
+                "example": {
+                  "id": "5bfed476-4b70-5b38-a9cb-07f77198a24d",
+                  "nome": "Recife Centro",
+                  "regiao": "PE",
+                  "ativo": true
                 }
               }
             }
@@ -437,6 +470,12 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/UnitResponse"
+                },
+                "example": {
+                  "id": "5bfed476-4b70-5b38-a9cb-07f77198a24d",
+                  "nome": "Recife Centro",
+                  "regiao": "PE",
+                  "ativo": true
                 }
               }
             }
@@ -556,6 +595,19 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Page_ProductResponse_"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "42e5f40a-49e1-5ca7-8608-3f2754328b1f",
+                      "sku": "BOLO-MILHO-DEMO",
+                      "nome": "Bolo de milho",
+                      "ativo": true
+                    }
+                  ],
+                  "page": 1,
+                  "limit": 20,
+                  "total": 1
                 }
               }
             }
@@ -636,6 +688,12 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProductResponse"
+                },
+                "example": {
+                  "id": "42e5f40a-49e1-5ca7-8608-3f2754328b1f",
+                  "sku": "BOLO-MILHO-DEMO",
+                  "nome": "Bolo de milho",
+                  "ativo": true
                 }
               }
             }
@@ -739,6 +797,12 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProductResponse"
+                },
+                "example": {
+                  "id": "42e5f40a-49e1-5ca7-8608-3f2754328b1f",
+                  "sku": "BOLO-MILHO-DEMO",
+                  "nome": "Bolo de milho",
+                  "ativo": true
                 }
               }
             }
@@ -863,6 +927,19 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Page_OfferResponse_"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "produtoId": "60ef79cf-428d-539b-9374-49a86626a725",
+                      "nome": "Cuscuz com manteiga de garrafa",
+                      "preco": "12.90",
+                      "disponivel": true
+                    }
+                  ],
+                  "page": 1,
+                  "limit": 20,
+                  "total": 1
                 }
               }
             }
@@ -956,6 +1033,13 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OfferAdminResponse"
+                },
+                "example": {
+                  "produtoId": "60ef79cf-428d-539b-9374-49a86626a725",
+                  "nome": "Cuscuz com manteiga de garrafa",
+                  "preco": "12.90",
+                  "disponivel": true,
+                  "ativo": true
                 }
               }
             }
@@ -1086,6 +1170,19 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Page_StockResponse_"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "produtoId": "60ef79cf-428d-539b-9374-49a86626a725",
+                      "saldoFisico": 20,
+                      "reservado": 4,
+                      "disponivel": 16
+                    }
+                  ],
+                  "page": 1,
+                  "limit": 20,
+                  "total": 1
                 }
               }
             }
@@ -1216,6 +1313,22 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Page_MovementResponse_"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "f120374d-697e-5f9a-8bb0-577a60e510d6",
+                      "produtoId": "60ef79cf-428d-539b-9374-49a86626a725",
+                      "pedidoId": "eb7cfe30-c068-59cd-a9ea-4b24f6f1b085",
+                      "tipo": "SALE",
+                      "quantidade": 2,
+                      "motivo": "PAGAMENTO_APROVADO",
+                      "ocorreuEm": "2026-01-01T12:00:00Z"
+                    }
+                  ],
+                  "page": 1,
+                  "limit": 20,
+                  "total": 1
                 }
               }
             }
@@ -1329,6 +1442,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AdjustmentResponse"
+                },
+                "example": {
+                  "id": "17023cd9-c3be-54cd-a880-1cf315955021",
+                  "produtoId": "60ef79cf-428d-539b-9374-49a86626a725",
+                  "pedidoId": null,
+                  "tipo": "ENTRADA",
+                  "quantidade": 10,
+                  "motivo": "REPOSICAO",
+                  "ocorreuEm": "2026-01-01T12:00:00Z",
+                  "disponivel": 26
                 }
               }
             }
@@ -1494,6 +1617,23 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Page_AuditResponse_"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "438b736d-f0c1-51a1-9af5-15c2f64426e9",
+                      "unidadeId": "5bfed476-4b70-5b38-a9cb-07f77198a24d",
+                      "recursoId": "eb7cfe30-c068-59cd-a9ea-4b24f6f1b085",
+                      "tipoRecurso": "PEDIDO",
+                      "acao": "CRIAR_PEDIDO",
+                      "resultado": "SUCESSO",
+                      "requestId": "c73c3b07-764f-556e-af83-0b03653ffb36",
+                      "ocorreuEm": "2026-01-01T12:00:00Z"
+                    }
+                  ],
+                  "page": 1,
+                  "limit": 20,
+                  "total": 1
                 }
               }
             }
@@ -1593,6 +1733,23 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OrderResponse"
+                },
+                "example": {
+                  "id": "eb7cfe30-c068-59cd-a9ea-4b24f6f1b085",
+                  "unidadeId": "5bfed476-4b70-5b38-a9cb-07f77198a24d",
+                  "clienteId": "8dd4fb86-af9e-596e-9c13-1b00994b3b11",
+                  "canalPedido": "APP",
+                  "status": "AGUARDANDO_PAGAMENTO",
+                  "total": "25.80",
+                  "itens": [
+                    {
+                      "produtoId": "60ef79cf-428d-539b-9374-49a86626a725",
+                      "quantidade": 2,
+                      "precoUnitario": "12.90"
+                    }
+                  ],
+                  "createdAt": "2026-01-01T12:00:00Z",
+                  "expiraEm": "2026-01-01T12:10:00Z"
                 }
               }
             }
@@ -1763,6 +1920,30 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Page_Union_OrderResponse__KitchenOrder__"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "eb7cfe30-c068-59cd-a9ea-4b24f6f1b085",
+                      "unidadeId": "5bfed476-4b70-5b38-a9cb-07f77198a24d",
+                      "clienteId": "8dd4fb86-af9e-596e-9c13-1b00994b3b11",
+                      "canalPedido": "APP",
+                      "status": "AGUARDANDO_PAGAMENTO",
+                      "total": "25.80",
+                      "itens": [
+                        {
+                          "produtoId": "60ef79cf-428d-539b-9374-49a86626a725",
+                          "quantidade": 2,
+                          "precoUnitario": "12.90"
+                        }
+                      ],
+                      "createdAt": "2026-01-01T12:00:00Z",
+                      "expiraEm": "2026-01-01T12:10:00Z"
+                    }
+                  ],
+                  "page": 1,
+                  "limit": 20,
+                  "total": 1
                 }
               }
             }
@@ -1880,6 +2061,23 @@
                     }
                   ],
                   "title": "Response Read Order Api V1 Pedidos  Pedidoid  Get"
+                },
+                "example": {
+                  "id": "eb7cfe30-c068-59cd-a9ea-4b24f6f1b085",
+                  "unidadeId": "5bfed476-4b70-5b38-a9cb-07f77198a24d",
+                  "clienteId": "8dd4fb86-af9e-596e-9c13-1b00994b3b11",
+                  "canalPedido": "APP",
+                  "status": "AGUARDANDO_PAGAMENTO",
+                  "total": "25.80",
+                  "itens": [
+                    {
+                      "produtoId": "60ef79cf-428d-539b-9374-49a86626a725",
+                      "quantidade": 2,
+                      "precoUnitario": "12.90"
+                    }
+                  ],
+                  "createdAt": "2026-01-01T12:00:00Z",
+                  "expiraEm": "2026-01-01T12:10:00Z"
                 }
               }
             }
@@ -2013,6 +2211,19 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Page_HistoryResponse_"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "de": "AGUARDANDO_PAGAMENTO",
+                      "para": "PAGAMENTO_APROVADO",
+                      "motivo": "PAGAMENTO_APROVADO",
+                      "ocorreuEm": "2026-01-01T12:00:00Z"
+                    }
+                  ],
+                  "page": 1,
+                  "limit": 20,
+                  "total": 1
                 }
               }
             }
@@ -2143,6 +2354,18 @@
                     }
                   ],
                   "title": "Response Status Api V1 Pedidos  Pedidoid  Status Patch"
+                },
+                "example": {
+                  "id": "eb7cfe30-c068-59cd-a9ea-4b24f6f1b085",
+                  "unidadeId": "5bfed476-4b70-5b38-a9cb-07f77198a24d",
+                  "canalPedido": "APP",
+                  "status": "EM_PREPARO",
+                  "itens": [
+                    {
+                      "produtoId": "60ef79cf-428d-539b-9374-49a86626a725",
+                      "quantidade": 2
+                    }
+                  ]
                 }
               }
             }
@@ -2265,6 +2488,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CancelResponse"
+                },
+                "example": {
+                  "pedidoId": "eb7cfe30-c068-59cd-a9ea-4b24f6f1b085",
+                  "status": "CANCELADO",
+                  "motivo": "DESISTENCIA"
                 }
               }
             }
@@ -2384,6 +2612,14 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PaymentResponse"
+                },
+                "example": {
+                  "id": "b9d3e4f0-1cfa-591b-86bf-1a48f542584b",
+                  "pedidoId": "eb7cfe30-c068-59cd-a9ea-4b24f6f1b085",
+                  "numeroTentativa": 1,
+                  "resultado": "APROVADO",
+                  "statusPedido": "PAGAMENTO_APROVADO",
+                  "podeTentarNovamente": false
                 }
               }
             }
@@ -2486,6 +2722,19 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CurrentConsent"
+                },
+                "example": {
+                  "finalidade": "FIDELIZACAO",
+                  "estado": "ATIVO",
+                  "versaoVigente": "2026-01",
+                  "aviso": "Ao aderir, você autoriza o vínculo entre sua conta, seus pedidos entregues e os lançamentos do programa de pontos para calcular créditos, consultar saldo e resgatar o benefício de demonstração. A adesão é opcional. Você pode revogar a qualquer momento e continuar comprando e consultando seu histórico.",
+                  "ultimoEvento": {
+                    "id": "1c323e29-54cd-5331-ab27-d925af107309",
+                    "finalidade": "FIDELIZACAO",
+                    "decisao": "CONCEDER",
+                    "versaoAviso": "2026-01",
+                    "ocorreuEm": "2026-01-01T12:00:00Z"
+                  }
                 }
               }
             }
@@ -2604,6 +2853,20 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Page_ConsentEvent_"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "1c323e29-54cd-5331-ab27-d925af107309",
+                      "finalidade": "FIDELIZACAO",
+                      "decisao": "CONCEDER",
+                      "versaoAviso": "2026-01",
+                      "ocorreuEm": "2026-01-01T12:00:00Z"
+                    }
+                  ],
+                  "page": 1,
+                  "limit": 20,
+                  "total": 1
                 }
               }
             }
@@ -2704,6 +2967,13 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ConsentEvent"
+                },
+                "example": {
+                  "id": "1c323e29-54cd-5331-ab27-d925af107309",
+                  "finalidade": "FIDELIZACAO",
+                  "decisao": "CONCEDER",
+                  "versaoAviso": "2026-01",
+                  "ocorreuEm": "2026-01-01T12:00:00Z"
                 }
               }
             }
@@ -2786,6 +3056,12 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Balance"
+                },
+                "example": {
+                  "saldo": 25,
+                  "participante": true,
+                  "custoResgate": 10,
+                  "beneficio": "BENEFICIO_DEMONSTRATIVO"
                 }
               }
             }
@@ -2904,6 +3180,21 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Page_PointsEntry_"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": "24aba5d8-aa46-5d2a-922b-9853dc9952d0",
+                      "tipo": "CREDITO",
+                      "pontos": 25,
+                      "pedidoId": "eb7cfe30-c068-59cd-a9ea-4b24f6f1b085",
+                      "beneficio": null,
+                      "ocorreuEm": "2026-01-01T12:00:00Z"
+                    }
+                  ],
+                  "page": 1,
+                  "limit": 20,
+                  "total": 1
                 }
               }
             }
@@ -3016,6 +3307,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RedemptionResult"
+                },
+                "example": {
+                  "id": "dfcf1ec4-986d-5ed6-ba61-34d28485fe89",
+                  "tipo": "RESGATE",
+                  "pontos": -10,
+                  "pedidoId": null,
+                  "beneficio": "BENEFICIO_DEMONSTRATIVO",
+                  "ocorreuEm": "2026-01-01T12:00:00Z",
+                  "saldoAposResgate": 15
                 }
               }
             }
@@ -3178,6 +3478,62 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OperationSummary"
+                },
+                "example": {
+                  "escopo": "UNIDADE",
+                  "unidadeId": "5bfed476-4b70-5b38-a9cb-07f77198a24d",
+                  "inicio": "2026-01-01T00:00:00Z",
+                  "fim": "2026-01-02T00:00:00Z",
+                  "canalPedido": null,
+                  "pedidos": 1,
+                  "vendasConcluidas": 1,
+                  "valorVendasConcluidas": "25.80",
+                  "ticketMedio": "25.80",
+                  "porStatus": {
+                    "AGUARDANDO_PAGAMENTO": 0,
+                    "PAGAMENTO_APROVADO": 0,
+                    "EM_PREPARO": 0,
+                    "PRONTO": 0,
+                    "ENTREGUE": 1,
+                    "CANCELADO": 0
+                  },
+                  "porCanal": [
+                    {
+                      "canalPedido": "APP",
+                      "pedidos": 1,
+                      "participacaoPct": "100.00",
+                      "vendasConcluidas": 1,
+                      "valorVendasConcluidas": "25.80"
+                    }
+                  ],
+                  "cancelados": 0,
+                  "taxaCancelamentoPct": "0.00",
+                  "tempoMedioProcessamentoSegundos": null,
+                  "amostraTempoProcessamento": 1,
+                  "amostraMinimaTempoProcessamento": 5,
+                  "produtosMaisVendidos": [
+                    {
+                      "produtoId": "60ef79cf-428d-539b-9374-49a86626a725",
+                      "nome": "Cuscuz com manteiga de garrafa",
+                      "quantidade": 2,
+                      "valorVendasConcluidas": "25.80"
+                    }
+                  ],
+                  "pagamentos": {
+                    "tentativas": 1,
+                    "aprovadas": 1,
+                    "recusadas": 0,
+                    "porEstadoTentativa": {
+                      "PENDING": 0,
+                      "TECHNICAL_FAILURE": 0,
+                      "APPROVED": 1,
+                      "DECLINED": 0,
+                      "NOT_PROCESSED": 0
+                    },
+                    "taxaRecusaPct": "0.00",
+                    "eventosTimeout": 0,
+                    "eventosIndisponibilidade": 0
+                  }
                 }
               }
             }
@@ -3384,6 +3740,34 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/InventorySummary"
+                },
+                "example": {
+                  "items": [
+                    {
+                      "produtoId": "60ef79cf-428d-539b-9374-49a86626a725",
+                      "saldoFisico": 20,
+                      "reservado": 4,
+                      "disponivel": 16,
+                      "unidadeId": "5bfed476-4b70-5b38-a9cb-07f77198a24d",
+                      "nome": "Cuscuz com manteiga de garrafa",
+                      "situacao": "DISPONIVEL"
+                    }
+                  ],
+                  "page": 1,
+                  "limit": 20,
+                  "total": 1,
+                  "escopo": "UNIDADE",
+                  "unidadeId": "5bfed476-4b70-5b38-a9cb-07f77198a24d",
+                  "produtoId": "60ef79cf-428d-539b-9374-49a86626a725",
+                  "observadoEm": "2026-01-01T12:00:00Z",
+                  "limiar": 5,
+                  "situacao": null,
+                  "ofertas": 1,
+                  "ofertasIndisponiveis": 0,
+                  "ofertasCriticas": 0,
+                  "saldoFisico": 20,
+                  "reservado": 4,
+                  "disponivel": 16
                 }
               }
             }
@@ -3466,6 +3850,9 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HealthResponse"
+                },
+                "example": {
+                  "status": "ok"
                 }
               }
             }
@@ -3488,6 +3875,9 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HealthResponse"
+                },
+                "example": {
+                  "status": "ok"
                 }
               }
             }
@@ -5576,14 +5966,7 @@
           "accessToken",
           "expiresIn"
         ],
-        "title": "TokenResponse",
-        "examples": [
-          {
-            "accessToken": "token-sintetico",
-            "expiresIn": 1800,
-            "tokenType": "Bearer"
-          }
-        ]
+        "title": "TokenResponse"
       },
       "UnitInput": {
         "properties": {
