@@ -5,7 +5,7 @@ from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Request
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, Field, model_validator
 
 from raizes.api.commerce_shared import (
     Db,
@@ -34,23 +34,6 @@ class OrderItemInput(Input):
 
 
 class OrderInput(Input):
-    model_config = ConfigDict(
-        json_schema_extra={
-            "examples": [
-                {
-                    "unidadeId": "00000000-0000-4000-8000-000000000001",
-                    "canalPedido": "APP",
-                    "itens": [
-                        {
-                            "produtoId": "00000000-0000-4000-8000-000000000002",
-                            "quantidade": 2,
-                        }
-                    ],
-                }
-            ]
-        }
-    )
-
     unidadeId: UUID
     canalPedido: Channel
     itens: Annotated[list[OrderItemInput], Field(min_length=1, max_length=100)]

@@ -18,6 +18,10 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SignupBody"
+              },
+              "example": {
+                "email": "novo-cliente@example.com",
+                "senha": "senha-ficticia-exemplo-2026"
               }
             }
           },
@@ -90,6 +94,10 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/LoginBody"
+              },
+              "example": {
+                "email": "cliente@example.com",
+                "senha": "use-a-senha-do-seed"
               }
             }
           },
@@ -319,6 +327,11 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/UnitInput"
+              },
+              "example": {
+                "nome": "Recife Centro",
+                "regiao": "PE",
+                "ativo": true
               }
             }
           }
@@ -408,6 +421,11 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/UnitInput"
+              },
+              "example": {
+                "nome": "Recife Centro",
+                "regiao": "PE",
+                "ativo": true
               }
             }
           }
@@ -602,6 +620,11 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ProductInput"
+              },
+              "example": {
+                "sku": "BOLO-MILHO-DEMO",
+                "nome": "Bolo de milho",
+                "ativo": true
               }
             }
           }
@@ -701,6 +724,10 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ProductEdit"
+              },
+              "example": {
+                "nome": "Bolo de milho",
+                "ativo": true
               }
             }
           }
@@ -914,6 +941,10 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/OfferInput"
+              },
+              "example": {
+                "preco": "12.90",
+                "ativo": true
               }
             }
           }
@@ -1281,6 +1312,12 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Adjustment"
+              },
+              "example": {
+                "produtoId": "60ef79cf-428d-539b-9374-49a86626a725",
+                "tipo": "ENTRADA",
+                "quantidade": 10,
+                "motivo": "REPOSICAO"
               }
             }
           }
@@ -1535,6 +1572,16 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/OrderInput"
+              },
+              "example": {
+                "unidadeId": "5bfed476-4b70-5b38-a9cb-07f77198a24d",
+                "canalPedido": "APP",
+                "itens": [
+                  {
+                    "produtoId": "60ef79cf-428d-539b-9374-49a86626a725",
+                    "quantidade": 2
+                  }
+                ]
               }
             }
           }
@@ -2074,6 +2121,9 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/StatusInput"
+              },
+              "example": {
+                "status": "EM_PREPARO"
               }
             }
           }
@@ -2201,6 +2251,9 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CancelInput"
+              },
+              "example": {
+                "motivo": "DESISTENCIA"
               }
             }
           }
@@ -2635,6 +2688,11 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ConsentInput"
+              },
+              "example": {
+                "finalidade": "FIDELIZACAO",
+                "decisao": "CONCEDER",
+                "versaoAviso": "2026-01"
               }
             }
           }
@@ -2944,6 +3002,9 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Redemption"
+              },
+              "example": {
+                "beneficio": "BENEFICIO_DEMONSTRATIVO"
               }
             }
           }
@@ -4203,13 +4264,7 @@
           "email",
           "senha"
         ],
-        "title": "LoginBody",
-        "examples": [
-          {
-            "email": "cliente@example.com",
-            "senha": "use-a-senha-do-seed"
-          }
-        ]
+        "title": "LoginBody"
       },
       "MovementResponse": {
         "properties": {
@@ -4539,19 +4594,7 @@
           "canalPedido",
           "itens"
         ],
-        "title": "OrderInput",
-        "examples": [
-          {
-            "canalPedido": "APP",
-            "itens": [
-              {
-                "produtoId": "00000000-0000-4000-8000-000000000002",
-                "quantidade": 2
-              }
-            ],
-            "unidadeId": "00000000-0000-4000-8000-000000000001"
-          }
-        ]
+        "title": "OrderInput"
       },
       "OrderItem": {
         "properties": {
@@ -5411,13 +5454,7 @@
           "email",
           "senha"
         ],
-        "title": "SignupBody",
-        "examples": [
-          {
-            "email": "cliente@example.com",
-            "senha": "use-a-senha-do-seed"
-          }
-        ]
+        "title": "SignupBody"
       },
       "StatusInput": {
         "properties": {

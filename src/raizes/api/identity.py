@@ -26,14 +26,7 @@ bearer = HTTPBearer(auto_error=False)
 
 
 class LoginBody(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        json_schema_extra={
-            "examples": [
-                {"email": "cliente@example.com", "senha": "use-a-senha-do-seed"}
-            ]
-        },
-    )
+    model_config = ConfigDict(extra="forbid")
 
     email: Annotated[EmailStr, Field(max_length=254)]
     senha: Annotated[SecretStr, Field(min_length=1, max_length=128)]

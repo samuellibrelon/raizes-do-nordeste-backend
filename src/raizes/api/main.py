@@ -15,6 +15,7 @@ from raizes.api.errors import error_docs, error_response, register_error_handler
 from raizes.api.identity import router
 from raizes.api.indicators import router as indicators_router
 from raizes.api.loyalty import router as loyalty_router
+from raizes.api.openapi_examples import register_examples
 from raizes.api.orders import router as order_router
 from raizes.api.payments import router as payment_router
 from raizes.api.reconciliation import reconcile_periodically
@@ -133,4 +134,5 @@ def create_app(
             )
         return HealthResponse()
 
+    register_examples(app)
     return app
