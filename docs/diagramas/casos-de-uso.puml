@@ -1,0 +1,54 @@
+@startuml
+left to right direction
+skinparam shadowing false
+
+actor "Canal de venda" as Canal
+actor "Cliente\nAPP / WEB / PICKUP" as Cliente
+actor "Atendente\nBALCAO" as Atendente
+actor "Dispositivo\nTOTEM" as Totem
+actor "Cozinha" as Cozinha
+actor "Gerente /\nAdministrador" as Gestor
+actor "Administrador\nda matriz" as Matriz
+actor "Sistema externo\nde pagamento (mock)" as Gateway
+
+rectangle "Back-end Raízes do Nordeste" {
+  usecase "Consultar cardápio" as Consultar
+  usecase "UC-01 Criar pedido" as Criar
+  usecase "Validar e reservar\nestoque" as Reservar
+  usecase "UC-02 Solicitar\npagamento" as Pagar
+  usecase "UC-03 Acompanhar pedido" as Acompanhar
+  usecase "UC-03 Atualizar preparo" as Preparo
+  usecase "UC-03 Confirmar entrega" as Entrega
+  usecase "UC-04 Cancelar pedido" as Cancelar
+  usecase "Consultar estoque e auditoria" as Auditoria
+  usecase "Configurar oferta local\ne ajustar estoque" as Configurar
+  usecase "Gerir unidades e\ncatálogo global" as Administrar
+  usecase "Consultar aviso,\nconsentir e revogar" as Consentir
+  usecase "Ver saldo e\nresgatar benefício" as Fidelizar
+  usecase "Creditar pontos\nem entrega elegível" as Pontuar
+  usecase "Consultar indicadores\nno escopo autorizado" as Indicadores
+}
+
+Cliente --|> Canal
+Atendente --|> Canal
+Totem --|> Canal
+Canal -- Consultar
+Canal -- Criar
+Canal -- Pagar
+Canal -- Acompanhar
+Cliente -- Cancelar
+Cliente -- Consentir
+Cliente -- Fidelizar
+Atendente -- Entrega
+Preparo -- Cozinha
+Acompanhar -- Cozinha
+Acompanhar -- Gestor
+Cancelar -- Gestor
+Auditoria -- Gestor
+Configurar -- Gestor
+Indicadores -- Gestor
+Administrar -- Matriz
+Pagar -- Gateway
+Criar ..> Reservar : <<include>>
+Pontuar ..> Entrega : <<extend>>
+@enduml

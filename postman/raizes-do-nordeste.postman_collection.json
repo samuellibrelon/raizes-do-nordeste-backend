@@ -1,0 +1,2833 @@
+{
+  "info": {
+    "name": "Raízes do Nordeste — fluxo crítico e módulos complementares",
+    "description": "Execute em sequência com o seed sintético e parâmetros padrão. Configure demoPassword localmente. A reconciliação com relógio controlado e a concorrência são verificadas no Pytest.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "demoPassword",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "T01 Login válido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"cliente@example.com\",\n  \"senha\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Token Bearer emitido\", () => pm.expect([data.tokenType, typeof data.accessToken, Boolean(data.accessToken)]).to.eql(['Bearer', 'string', true]));",
+                  "pm.collectionVariables.set(\"clienteToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login do atendente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"atendente@example.com\",\n  \"senha\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Token Bearer emitido\", () => pm.expect([data.tokenType, typeof data.accessToken, Boolean(data.accessToken)]).to.eql(['Bearer', 'string', true]));",
+                  "pm.collectionVariables.set(\"atendenteToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login da cozinha",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"cozinha@example.com\",\n  \"senha\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Token Bearer emitido\", () => pm.expect([data.tokenType, typeof data.accessToken, Boolean(data.accessToken)]).to.eql(['Bearer', 'string', true]));",
+                  "pm.collectionVariables.set(\"cozinhaToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login do gerente Recife",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"gerente@example.com\",\n  \"senha\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Token Bearer emitido\", () => pm.expect([data.tokenType, typeof data.accessToken, Boolean(data.accessToken)]).to.eql(['Bearer', 'string', true]));",
+                  "pm.collectionVariables.set(\"gerenteToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login do gerente Caruaru",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"gerente-caruaru@example.com\",\n  \"senha\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Token Bearer emitido\", () => pm.expect([data.tokenType, typeof data.accessToken, Boolean(data.accessToken)]).to.eql(['Bearer', 'string', true]));",
+                  "pm.collectionVariables.set(\"estrangeiroToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login da administração",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"matriz@example.com\",\n  \"senha\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Token Bearer emitido\", () => pm.expect([data.tokenType, typeof data.accessToken, Boolean(data.accessToken)]).to.eql(['Bearer', 'string', true]));",
+                  "pm.collectionVariables.set(\"matrizToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login do TOTEM",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"totem@example.com\",\n  \"senha\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Token Bearer emitido\", () => pm.expect([data.tokenType, typeof data.accessToken, Boolean(data.accessToken)]).to.eql(['Bearer', 'string', true]));",
+                  "pm.collectionVariables.set(\"totemToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login do cenário recusa e aprova",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"recusa-aprova@example.com\",\n  \"senha\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Token Bearer emitido\", () => pm.expect([data.tokenType, typeof data.accessToken, Boolean(data.accessToken)]).to.eql(['Bearer', 'string', true]));",
+                  "pm.collectionVariables.set(\"recusaToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login do cenário duas recusas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"duas-recusas@example.com\",\n  \"senha\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Token Bearer emitido\", () => pm.expect([data.tokenType, typeof data.accessToken, Boolean(data.accessToken)]).to.eql(['Bearer', 'string', true]));",
+                  "pm.collectionVariables.set(\"duasToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login do cenário timeout com decisão",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"timeout-depois@example.com\",\n  \"senha\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Token Bearer emitido\", () => pm.expect([data.tokenType, typeof data.accessToken, Boolean(data.accessToken)]).to.eql(['Bearer', 'string', true]));",
+                  "pm.collectionVariables.set(\"timeoutToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login do cenário indisponibilidade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"indisponivel@example.com\",\n  \"senha\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Token Bearer emitido\", () => pm.expect([data.tokenType, typeof data.accessToken, Boolean(data.accessToken)]).to.eql(['Bearer', 'string', true]));",
+                  "pm.collectionVariables.set(\"indisponivelToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T02 Consultar pedidos sem token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pedidos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"NAO_AUTENTICADO\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T03 Cliente consulta auditoria",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clienteToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auditorias"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"SEM_PERMISSAO\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unidades e catálogo",
+      "item": [
+        {
+          "name": "Listar unidades da região",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/unidades?regiao=PE&limit=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "const recife = data.items.find(u => u.nome === 'Recife Centro');",
+                  "const caruaru = data.items.find(u => u.nome === 'Caruaru Centro');",
+                  "pm.test(\"Seed das duas unidades disponível\", () => pm.expect(Boolean(recife && caruaru)).to.eql(true));",
+                  "pm.collectionVariables.set(\"recifeId\", recife.id);",
+                  "pm.collectionVariables.set(\"caruaruId\", caruaru.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T25 Consultar cardápio de Recife",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/unidades/{{recifeId}}/cardapio"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "const prato = data.items.find(p => p.nome.startsWith('Cuscuz'));",
+                  "const suco = data.items.find(p => p.nome === 'Suco de cajá');",
+                  "pm.test(\"Oferta local tem preço e o suco está esgotado\", () => pm.expect([prato.preco, prato.disponivel, suco.disponivel]).to.eql(['12.90', true, false]));",
+                  "pm.collectionVariables.set(\"cuscuzId\", prato.produtoId);",
+                  "pm.collectionVariables.set(\"sucoId\", suco.produtoId);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Validações",
+      "item": [
+        {
+          "name": "T04 Canal ausente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clienteToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{recifeId}}\",\n  \"itens\": [\n    {\n      \"produtoId\": \"{{cuscuzId}}\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"CAMPO_INVALIDO\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "pm.test(\"Campo ausente identificado\", () => pm.expect(data.details[0].field).to.eql('canalPedido'));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T05 Quantidade inválida",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clienteToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{recifeId}}\",\n  \"canalPedido\": \"APP\",\n  \"itens\": [\n    {\n      \"produtoId\": \"{{cuscuzId}}\",\n      \"quantidade\": \"dois\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"CAMPO_INVALIDO\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "pm.test(\"Quantidade inválida identificada\", () => pm.expect(data.details.map(d => d.field)).to.include('itens[0].quantidade'));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T07 Produto ou unidade inexistente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clienteToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{recifeId}}\",\n  \"canalPedido\": \"APP\",\n  \"itens\": [\n    {\n      \"produtoId\": \"00000000-0000-4000-8000-000000001111\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"RECURSO_NAO_ENCONTRADO\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T08 Estoque insuficiente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clienteToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{recifeId}}\",\n  \"canalPedido\": \"APP\",\n  \"itens\": [\n    {\n      \"produtoId\": \"{{sucoId}}\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"ESTOQUE_INSUFICIENTE\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T16 Canal inválido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clienteToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{recifeId}}\",\n  \"canalPedido\": \"SMS\",\n  \"itens\": [\n    {\n      \"produtoId\": \"{{cuscuzId}}\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"CAMPO_INVALIDO\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fluxo de aprovação e entrega",
+      "item": [
+        {
+          "name": "T06 Criar pedido APP e reservar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clienteToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{recifeId}}\",\n  \"canalPedido\": \"APP\",\n  \"itens\": [\n    {\n      \"produtoId\": \"{{cuscuzId}}\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Canal e estado persistidos\", () => pm.expect([data.canalPedido, data.status]).to.eql([\"APP\", 'AGUARDANDO_PAGAMENTO']));",
+                  "pm.collectionVariables.set(\"pedidoPrincipal\", data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T06.1 Conferir reserva antes do pagamento",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gerenteToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/unidades/{{recifeId}}/estoques/movimentacoes?produtoId={{cuscuzId}}&limit=100"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Uma reserva e nenhuma baixa para este pedido\", () => pm.expect(data.items.filter(m => m.pedidoId === pm.collectionVariables.get('pedidoPrincipal')).map(m => [m.tipo, m.quantidade])).to.eql([['RESERVE', 1]]));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T09 Aprovar na primeira tentativa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clienteToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoPrincipal}}/pagamentos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Decisão, estado e número da tentativa\", () => pm.expect([data.resultado, data.statusPedido, data.numeroTentativa]).to.eql([\"APROVADO\", \"PAGAMENTO_APROVADO\", 1]));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar baixa de estoque",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gerenteToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/unidades/{{recifeId}}/estoques/movimentacoes?produtoId={{cuscuzId}}&limit=100"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Uma baixa vinculada a este pedido\", () => pm.expect(data.items.filter(m => m.tipo === 'SALE' && m.pedidoId === pm.collectionVariables.get('pedidoPrincipal')).length).to.eql(1));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T17 Cozinha tenta pular etapa",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cozinhaToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoPrincipal}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"PRONTO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"TRANSICAO_INVALIDA\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T14.1 Iniciar preparo",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cozinhaToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoPrincipal}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"EM_PREPARO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Etapa registrada\", () => pm.expect(data.status).to.eql(\"EM_PREPARO\"));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T14.2 Concluir preparo",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cozinhaToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoPrincipal}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"PRONTO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Etapa registrada\", () => pm.expect(data.status).to.eql(\"PRONTO\"));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T14.3 Entregar",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{atendenteToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoPrincipal}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ENTREGUE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Etapa registrada\", () => pm.expect(data.status).to.eql(\"ENTREGUE\"));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T15 Consultar auditoria de pedido",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gerenteToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auditorias?recursoId={{pedidoPrincipal}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Criação, pagamento e transições auditados\", () => pm.expect(data.items.map(e => e.acao)).to.include.members(['CRIAR_PEDIDO', 'RESULTADO_PAGAMENTO', 'MUDAR_STATUS']));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T21 Consultar pedido de outra unidade",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{estrangeiroToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoPrincipal}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"RECURSO_NAO_ENCONTRADO\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T24 Bloquear cancelamento após entrega",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clienteToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoPrincipal}}/cancelamentos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"DESISTENCIA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"TRANSICAO_INVALIDA\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Recusas e repetição",
+      "item": [
+        {
+          "name": "Preparar pedido para recusa e recuperação",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{recusaToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{recifeId}}\",\n  \"canalPedido\": \"APP\",\n  \"itens\": [\n    {\n      \"produtoId\": \"{{cuscuzId}}\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Canal e estado persistidos\", () => pm.expect([data.canalPedido, data.status]).to.eql([\"APP\", 'AGUARDANDO_PAGAMENTO']));",
+                  "pm.collectionVariables.set(\"pedidoRecusa\", data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T10 Registrar primeira recusa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{recusaToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveRecusa}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoRecusa}}/pagamentos"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"chaveRecusa\", pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Decisão, estado e número da tentativa\", () => pm.expect([data.resultado, data.statusPedido, data.numeroTentativa]).to.eql([\"RECUSADO\", \"AGUARDANDO_PAGAMENTO\", 1]));",
+                  "pm.collectionVariables.set(\"primeiraTentativa\", data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T18 Repetir a mesma tentativa recusada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{recusaToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveRecusa}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoRecusa}}/pagamentos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Decisão, estado e número da tentativa\", () => pm.expect([data.resultado, data.statusPedido, data.numeroTentativa]).to.eql([\"RECUSADO\", \"AGUARDANDO_PAGAMENTO\", 1]));",
+                  "pm.test(\"Mesmo registro de tentativa\", () => pm.expect(data.id).to.eql(pm.collectionVariables.get('primeiraTentativa')));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T11 Aprovar a segunda tentativa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{recusaToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoRecusa}}/pagamentos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Decisão, estado e número da tentativa\", () => pm.expect([data.resultado, data.statusPedido, data.numeroTentativa]).to.eql([\"APROVADO\", \"PAGAMENTO_APROVADO\", 2]));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preparar pedido para duas recusas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{duasToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{recifeId}}\",\n  \"canalPedido\": \"APP\",\n  \"itens\": [\n    {\n      \"produtoId\": \"{{cuscuzId}}\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Canal e estado persistidos\", () => pm.expect([data.canalPedido, data.status]).to.eql([\"APP\", 'AGUARDANDO_PAGAMENTO']));",
+                  "pm.collectionVariables.set(\"pedidoDuas\", data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Recusar a primeira de duas tentativas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{duasToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoDuas}}/pagamentos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Decisão, estado e número da tentativa\", () => pm.expect([data.resultado, data.statusPedido, data.numeroTentativa]).to.eql([\"RECUSADO\", \"AGUARDANDO_PAGAMENTO\", 1]));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T12 Recusar segunda tentativa e cancelar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{duasToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoDuas}}/pagamentos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Decisão, estado e número da tentativa\", () => pm.expect([data.resultado, data.statusPedido, data.numeroTentativa]).to.eql([\"RECUSADO\", \"CANCELADO\", 2]));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Conferir liberação após recusas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gerenteToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/unidades/{{recifeId}}/estoques/movimentacoes?produtoId={{cuscuzId}}&limit=100"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Uma liberação e nenhuma saída de venda\", () => pm.expect(data.items.filter(m => m.pedidoId === pm.collectionVariables.get('pedidoDuas')).map(m => m.tipo)).to.have.members(['RESERVE', 'RELEASE']));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Falhas técnicas",
+      "item": [
+        {
+          "name": "Preparar pedido para timeout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{timeoutToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{recifeId}}\",\n  \"canalPedido\": \"APP\",\n  \"itens\": [\n    {\n      \"produtoId\": \"{{cuscuzId}}\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Canal e estado persistidos\", () => pm.expect([data.canalPedido, data.status]).to.eql([\"APP\", 'AGUARDANDO_PAGAMENTO']));",
+                  "pm.collectionVariables.set(\"pedidoTimeout\", data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T19.1 Simular perda da resposta do gateway",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{timeoutToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveTimeout}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoTimeout}}/pagamentos"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"chaveTimeout\", pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 504', () => pm.response.to.have.status(504));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"TEMPO_LIMITE_GATEWAY\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T19.2 Recuperar decisão na mesma tentativa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{timeoutToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveTimeout}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoTimeout}}/pagamentos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Decisão, estado e número da tentativa\", () => pm.expect([data.resultado, data.statusPedido, data.numeroTentativa]).to.eql([\"APROVADO\", \"PAGAMENTO_APROVADO\", 1]));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preparar pedido para indisponibilidade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{indisponivelToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{recifeId}}\",\n  \"canalPedido\": \"APP\",\n  \"itens\": [\n    {\n      \"produtoId\": \"{{cuscuzId}}\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Canal e estado persistidos\", () => pm.expect([data.canalPedido, data.status]).to.eql([\"APP\", 'AGUARDANDO_PAGAMENTO']));",
+                  "pm.collectionVariables.set(\"pedidoIndisponivel\", data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Simular indisponibilidade temporária",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{indisponivelToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveIndisponivel}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoIndisponivel}}/pagamentos"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"chaveIndisponivel\", pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 503', () => pm.response.to.have.status(503));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"GATEWAY_INDISPONIVEL\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Recuperar após indisponibilidade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{indisponivelToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveIndisponivel}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoIndisponivel}}/pagamentos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Decisão, estado e número da tentativa\", () => pm.expect([data.resultado, data.statusPedido, data.numeroTentativa]).to.eql([\"APROVADO\", \"PAGAMENTO_APROVADO\", 1]));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Multicanalidade e cancelamento",
+      "item": [
+        {
+          "name": "T20 Criar pedido anônimo no TOTEM",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{totemToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{recifeId}}\",\n  \"canalPedido\": \"TOTEM\",\n  \"itens\": [\n    {\n      \"produtoId\": \"{{cuscuzId}}\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Canal e estado persistidos\", () => pm.expect([data.canalPedido, data.status]).to.eql([\"TOTEM\", 'AGUARDANDO_PAGAMENTO']));",
+                  "pm.collectionVariables.set(\"pedidoTotem\", data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T13 Filtrar pedidos por canal",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gerenteToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos?canalPedido=TOTEM&limit=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Somente TOTEM, incluindo o pedido novo\", () => pm.expect(data.items.every(p => p.canalPedido === 'TOTEM') && data.items.some(p => p.id === pm.collectionVariables.get('pedidoTotem') && !p.clienteId)).to.eql(true));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancelar pedido anônimo no escopo da gerência",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gerenteToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoTotem}}/cancelamentos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"SOLICITACAO_OPERACIONAL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Pedido cancelado\", () => pm.expect(data.status).to.eql('CANCELADO'));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preparar pedido WEB para cancelamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clienteToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{recifeId}}\",\n  \"canalPedido\": \"WEB\",\n  \"itens\": [\n    {\n      \"produtoId\": \"{{cuscuzId}}\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Canal e estado persistidos\", () => pm.expect([data.canalPedido, data.status]).to.eql([\"WEB\", 'AGUARDANDO_PAGAMENTO']));",
+                  "pm.collectionVariables.set(\"pedidoCancelavel\", data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T22 Titular cancela antes do pagamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clienteToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoCancelavel}}/cancelamentos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"DESISTENCIA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Pedido cancelado\", () => pm.expect(data.status).to.eql('CANCELADO'));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Privacidade e fidelização",
+      "item": [
+        {
+          "name": "Cadastrar cliente sintético para a demonstração",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{fidelidadeEmail}}\",\n  \"senha\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"fidelidadeEmail\", `fidelidade-${pm.variables.replaceIn('{{$guid}}')}@example.com` );"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Conta de cliente\", () => pm.expect(data.perfil).to.eql('CLIENTE'));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Autenticar cliente de fidelização",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{fidelidadeEmail}}\",\n  \"senha\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"fidelidadeToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar aviso vigente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fidelidadeToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/usuarios/me/consentimentos/atual"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Sem adesão prévia\", () => pm.expect(data.estado).to.eql('SEM_REGISTRO'));",
+                  "pm.collectionVariables.set(\"versaoAviso\", data.versaoVigente);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T26 Bloquear resgate sem adesão",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fidelidadeToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/fidelidade/resgates",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beneficio\": \"BENEFICIO_DEMONSTRATIVO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"CONSENTIMENTO_NECESSARIO\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T23.1 Conceder consentimento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fidelidadeToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/usuarios/me/consentimentos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"finalidade\": \"FIDELIZACAO\",\n  \"versaoAviso\": \"{{versaoAviso}}\",\n  \"decisao\": \"CONCEDER\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Finalidade e versão registradas\", () => pm.expect([data.finalidade, data.versaoAviso, data.decisao]).to.eql(['FIDELIZACAO', pm.collectionVariables.get('versaoAviso'), 'CONCEDER']));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Criar pedido elegível a pontos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fidelidadeToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{recifeId}}\",\n  \"canalPedido\": \"APP\",\n  \"itens\": [\n    {\n      \"produtoId\": \"{{cuscuzId}}\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Canal e estado persistidos\", () => pm.expect([data.canalPedido, data.status]).to.eql([\"APP\", 'AGUARDANDO_PAGAMENTO']));",
+                  "pm.collectionVariables.set(\"pedidoFidelidade\", data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Aprovar pagamento de pedido elegível",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fidelidadeToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoFidelidade}}/pagamentos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Decisão, estado e número da tentativa\", () => pm.expect([data.resultado, data.statusPedido, data.numeroTentativa]).to.eql([\"APROVADO\", \"PAGAMENTO_APROVADO\", 1]));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirmar saldo zero antes da entrega",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fidelidadeToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/fidelidade/saldo"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Pontos esperam a entrega\", () => pm.expect(data.saldo).to.eql(0));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Iniciar preparo do pedido elegível",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cozinhaToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoFidelidade}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"EM_PREPARO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Etapa registrada\", () => pm.expect(data.status).to.eql(\"EM_PREPARO\"));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Concluir preparo do pedido elegível",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cozinhaToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoFidelidade}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"PRONTO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Etapa registrada\", () => pm.expect(data.status).to.eql(\"PRONTO\"));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T27 Entregar pedido elegível",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{atendenteToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/pedidos/{{pedidoFidelidade}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ENTREGUE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Etapa registrada\", () => pm.expect(data.status).to.eql(\"ENTREGUE\"));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar saldo creditado na entrega",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fidelidadeToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/fidelidade/saldo"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Crédito de 12 pontos nas regras de demonstração\", () => pm.expect(data.saldo).to.eql(12));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T28 Resgatar benefício",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fidelidadeToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveResgate}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/fidelidade/resgates",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beneficio\": \"BENEFICIO_DEMONSTRATIVO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"chaveResgate\", pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Débito e saldo final\", () => pm.expect([data.pontos, data.saldoAposResgate]).to.eql([-10, 2]));",
+                  "pm.collectionVariables.set(\"idResgate\", data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T29 Repetir resgate com a mesma chave",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fidelidadeToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveResgate}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/fidelidade/resgates",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beneficio\": \"BENEFICIO_DEMONSTRATIVO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Mesmo recibo e mesmo saldo\", () => pm.expect([data.id,data.saldoAposResgate]).to.eql([pm.collectionVariables.get('idResgate'),2]));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T30 Bloquear novo resgate sem saldo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fidelidadeToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/fidelidade/resgates",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beneficio\": \"BENEFICIO_DEMONSTRATIVO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"PONTOS_INSUFICIENTES\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T31 Conferir histórico de pontos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fidelidadeToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/fidelidade/movimentacoes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Uma entrega credita e um resgate debita\", () => pm.expect(data.items.map(item => item.tipo)).to.eql(['RESGATE','CREDITO']));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T23.2 Revogar consentimento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fidelidadeToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/usuarios/me/consentimentos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"finalidade\": \"FIDELIZACAO\",\n  \"decisao\": \"REVOGAR\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Revogação registrada\", () => pm.expect([data.decisao,data.versaoAviso]).to.eql(['REVOGAR',pm.collectionVariables.get('versaoAviso')]));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T23.3 Conferir histórico de consentimentos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fidelidadeToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/usuarios/me/consentimentos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Concessão e revogação em ordem\", () => pm.expect(data.items.map(item => item.decisao)).to.eql(['REVOGAR','CONCEDER']));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T32 Revogação bloqueia inclusive replay de resgate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fidelidadeToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveResgate}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/fidelidade/resgates",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beneficio\": \"BENEFICIO_DEMONSTRATIVO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"CONSENTIMENTO_NECESSARIO\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Indicadores operacionais",
+      "item": [
+        {
+          "name": "T33 Consultar operação da unidade por período e canal",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gerenteToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/indicadores/operacao?inicio={{indicadorInicio}}&fim={{indicadorFim}}&canalPedido=APP"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"indicadorInicio\", new Date(Date.now() - 86400000).toISOString());",
+                  "pm.collectionVariables.set(\"indicadorFim\", new Date(Date.now() + 60000).toISOString());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Unidade de Recife e entregas válidas\", () => pm.expect([data.escopo,data.unidadeId,data.canalPedido]).to.eql(['UNIDADE',pm.collectionVariables.get('recifeId'),'APP']));",
+                  "pm.test(\"Somatório por status coincide com o total de pedidos\", () => pm.expect(Object.values(data.porStatus).reduce((a,b)=>a+b,0)).to.eql(data.pedidos));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T34 Matriz consulta a rede",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{matrizToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/indicadores/operacao?inicio={{indicadorInicio}}&fim={{indicadorFim}}&escopo=REDE"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Visão consolidada com vendas registradas\", () => pm.expect(data.escopo === 'REDE' && data.vendasConcluidas > 0 && data.pagamentos.tentativas > 0).to.eql(true));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T35 Gerente tenta consultar a rede",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gerenteToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/indicadores/operacao?inicio={{indicadorInicio}}&fim={{indicadorFim}}&escopo=REDE"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"SEM_PERMISSAO\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T36 Gerente tenta consultar outra unidade",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gerenteToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/indicadores/operacao?inicio={{indicadorInicio}}&fim={{indicadorFim}}&unidadeId={{caruaruId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "const data = pm.response.json();",
+                  "pm.test('Erro padronizado', () => { pm.expect(data.error).to.eql(\"RECURSO_NAO_ENCONTRADO\"); pm.expect(data.requestId).to.eql(pm.response.headers.get('X-Request-ID')); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "T37 Consultar estoque indisponível da unidade",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gerenteToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/indicadores/estoque?situacao=INDISPONIVEL"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "{",
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test(\"Saldo consistente e apenas ofertas indisponíveis na página\", () => pm.expect(data.saldoFisico-data.reservado === data.disponivel && data.items.length > 0 && data.items.every(i=>i.situacao==='INDISPONIVEL')).to.eql(true));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
