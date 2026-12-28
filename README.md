@@ -6,6 +6,12 @@ A matriz e os gerentes consultam indicadores de pedidos, vendas e estoque. O his
 
 [Coleção Postman](postman/raizes-do-nordeste.postman_collection.json) · [OpenAPI versionado](docs/openapi.json) · [Documentação técnica](docs/README.md).
 
+## Histórico de desenvolvimento
+
+O desenvolvimento foi feito principalmente em ambiente local, entre **01/12/2026** e **28/12/2026**, e publicado neste repositório em 28/12/2026. Por isso, o primeiro commit reúne a base já funcional, e os seguintes registram a documentação dos exemplos da API e a verificação do contrato.
+
+Ordem de desenvolvimento: **análise do estudo de caso e dos requisitos → arquitetura, modelagem e contratos da API → fundação técnica com PostgreSQL, autenticação e erros padronizados → fluxo de pedidos, estoque e pagamentos simulados → consentimento, fidelização e indicadores → revisão técnica e validação em ambiente isolado → publicação e verificação dos exemplos do OpenAPI**.
+
 ## Ambiente de desenvolvimento
 
 Use Git, Python 3.13 e PostgreSQL 17 instalado ou disponibilizado pelo Docker Compose. Para novas instalações, use as atualizações de manutenção e segurança dessas séries. As versões verificadas das dependências Python constam de `constraints.txt`. [Python 3.13](https://www.python.org/downloads/) · [Versões do PostgreSQL](https://www.postgresql.org/support/versioning/).
