@@ -1,5 +1,6 @@
 import json
 import logging
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
@@ -181,6 +182,27 @@ def test_openapi_and_health(client):
     assert validation["content"]["application/json"]["schema"]["$ref"].endswith(
         "/ErrorResponse"
     )
+
+
+def test_openapi_documents_json_examples_and_matches_export(client):
+    document = client.get("/openapi.json").json()
+    export = Path(__file__).resolve().parents[1] / "docs" / "openapi.json"
+    assert document == json.loads(export.read_text(encoding="utf-8"))
+
+    for path, methods in document["paths"].items():
+        for method, operation in methods.items():
+            context = f"{method.upper()} {path}"
+            if "requestBody" in operation:
+                body = operation["requestBody"]["content"]["application/json"]
+                assert isinstance(body.get("example"), dict), context
+            for status, response in operation["responses"].items():
+                if status.startswith("2") and "application/json" in response.get(
+                    "content", {}
+                ):
+                    content = response["content"]["application/json"]
+                    assert isinstance(content.get("example"), dict), (
+                        f"{context} {status}"
+                    )
 
 
 def test_readiness_fails_on_disconnected_database(migrated):
